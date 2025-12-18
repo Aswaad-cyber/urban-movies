@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Box</title>
+
+    <!-- Preloader CSS -->
+    <style>
+        .preloader{
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgb(17, 15, 15);        
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: hidePreloader 0.6s 1s forwards;
+        }
+        .preloader-img{
+            width:80px;
+            height:80px;
+            margin-bottom:20px;}
+        @keyframes hidePreloader{to{opacity:0;
+            visibility:hidden;}}
+    </style>
+
+  
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+       
+        body {
+            background-color: #000000;
+            color: #FFD700;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+       
+        .navbar {
+            background-color: #000000 !important;
+            border-bottom: 2px solid #FFD700;
+            box-shadow: 0 4px 10px rgba(255,215,0,0.2);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand, .nav-link { color: #FFD700 !important; }
+        .nav-link:hover { color: white !important; }
+
+        #avengersCarousel {
+            height: 100vh;
+            width: 100vw;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+        .carousel-item {
+            position: relative;
+            height: 100vh;
+            width: 100vw;
+        }
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            padding: 140px 30px 60px;     
+            text-align: left;
+            z-index: 2;
+        }
+        .carousel-caption h3 {
+            color: #FFD700;
+            font-weight: bold;
+            font-size: clamp(2.5rem, 8vw, 6rem);   
+            text-shadow: 4px 4px 20px black;
+            margin: 0;
+            line-height: 1.1;
+        }
+        .carousel-caption p {
+            color: white;
+            font-size: clamp(1rem, 3.5vw, 2rem);
+            margin: 15px 0 0;
+            line-height: 1.3;
+        }
+
+       
+        .movies-section {
+            padding: 100px 20px;
+            background: #000000;
+        }
+        .movies-section h2 {
+            text-align: center;
+            font-size: 3.5rem;
+            color: #FFD700;
+            margin-bottom: 70px;
+            text-shadow: 0 0 20px rgba(255,215,0,0.4);
+        }
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+       
+        .pure-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.9);
+            transition: transform 0.4s ease;
+        }
+        .pure-card:hover { transform: translateY(-15px); }
+        .pure-card img { width: 100%; height: 460px; object-fit: cover; display: block; }
+        .pure-overlay {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.95));
+            color: white;
+            padding: 80px 20px 30px;
+            text-align: center;
+        }
+        .pure-overlay h3 {
+            color: #FFD700;
+            font-size: 1.35rem;
+            margin: 0 0 8px;
+            text-shadow: 0 0 15px rgba(255,215,0,0.6);
+        }
+        .pure-overlay p { margin: 0 0 14px; font-size: 0.88rem; opacity: 0.9; line-height: 1.3; }
+        .pure-overlay a {
+            display: inline-block;
+            background: transparent;
+            color: #FFD700;
+            border: 2px solid #FFD700;
+            padding: 8px 22px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .pure-overlay a:hover {
+             background: #FFD700;
+              color: #000; }
+        .pure-card:hover 
+        .pure-overlay {
+            background: linear-gradient(transparent, rgba(0,0,0,0.98));
+            box-shadow: 0 0 30px rgba(255,215,0,0.4);
+        }
+
+    
+        footer {
+            background: linear-gradient(135deg, #0f0f0f 0%, #1a1a1a 100%);
+            color: #e0e0e0;
+            padding: 60px 20px 30px;
+            border-top: 4px solid #FFD700;
+        }
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+        }
+        .footer-section h3 {
+             color: #FFD700;
+             font-size: 1.5rem;
+              margin-bottom: 20px;
+               position: relative; 
+               padding-bottom: 10px; }
+        .footer-section h3::after {
+             content:'';
+              position: absolute;
+               left: 0;
+                bottom: 0; 
+                width: 50px;
+                 height: 3px;
+                  background: #FFD700; }
+        .footer-section ul li a {
+        color: #b3b3b3;
+        text-decoration: none;
+         transition: all 0.3s ease; 
+        display: inline-block; }
+        .footer-section ul li a:hover { 
+         color: #FFD700;
+         transform: translateX(8px); }
+        .footer-bottom {
+        max-width: 1200px;
+        margin: 50px auto 0;
+               padding-top: 30px;
+                border-top: 1px solid #333;
+                 text-align: center; 
+                 color: #808080;
+                  font-size: 0.9rem; }
+        .cinema-icon {
+             font-size: 2rem; 
+             color: #FFD700;
+              margin-bottom: 15px; 
+              display: block;
+         }   
+    </style>
+</head>
+<body>
+
+  
+    <div class="preloader">
+        <img class="preloader-img" src="vid\Movie countdown.gif" alt="Loading...">
+    </div>
+
+   
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">Urban movies</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="movie.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="movies.html">Movies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="series.html">Series</a></li>
+                    <li class="nav-item"><a class="nav-link" href="new.html">New & Popular</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+
+
+
+
+
+
+    <section class="movies-section">
+    <h2>Featured Movies</h2>
+    <div class="movies-grid">
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/9a/5e/21/9a5e2138f9c8ebbae5c2c9b8e1b2d3e7.jpg" alt="Dune: Part Two">
+            <div class="pure-overlay">
+                <h3>Dune: Part Two</h3>
+                <a href="https://www.youtube.com/watch?v=8g18jFHX3e4" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/71/8f/3d/718f3d8e9f7a2c1b5d8e9f7a2c1b5d8e.jpg" alt="Oppenheimer">
+            <div class="pure-overlay">
+                <h3>Oppenheimer</h3>
+                <a href="https://www.youtube.com/watch?v=uYPbbksJxIg" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/4f/2b/8e/4f2b8e9d1c2b3a4e5f6g7h8i9j0k1l2m.jpg" alt="Interstellar">
+            <div class="pure-overlay">
+                <h3>Interstellar</h3>
+                <a href="https://www.youtube.com/watch?v=zSWdZVtXT7E" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/8c/1a/9f/8c1a9f2b3c4d5e6f7g8h9i0j1k2l3m4n.jpg" alt="Inception">
+            <div class="pure-overlay">
+                <h3>Inception</h3>
+                <a href="https://www.youtube.com/watch?v=YoHD9XEInc0" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/3d/9e/1f/3d9e1f2a3b4c5d6e7f8g9h0i1j2k3l4m.jpg" alt="The Dark Knight">
+            <div class="pure-overlay">
+                <h3>The Dark Knight</h3>
+                <a href="https://www.youtube.com/watch?v=EXeTwQWrcwY" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/5e/2c/9a/5e2c9a8b7c6d5e4f3g2h1i0j9k8l7m6n.jpg" alt="Parasite">
+            <div class="pure-overlay">
+                <h3>Parasite</h3>
+                <a href="https://www.youtube.com/watch?v=isOGD_7hNIY" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/1a/3b/5c/1a3b5c7d9e0f1a2b3c4d5e6f7g8h9i0j.jpg" alt="Everything Everywhere All at Once">
+            <div class="pure-overlay">
+                <h3>Everything Everywhere All at Once</h3>
+                <a href="https://www.youtube.com/watch?v=wxN1T1uxQ2g" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/7f/8e/9d/7f8e9d0c1b2a3f4g5h6i7j8k9l0m1n2o.jpg" alt="Mad Max: Fury Road">
+            <div class="pure-overlay">
+                <h3>Mad Max: Fury Road</h3>
+                <a href="https://www.youtube.com/watch?v=hEJnMQG9ev8" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/2b/4d/6f/2b4d6f8h0j2l4n6p8r0t2v4x6z8a0c2e.jpg" alt="Blade Runner 2049">
+            <div class="pure-overlay">
+                <h3>Blade Runner 2049</h3>
+                <a href="https://www.youtube.com/watch?v=gCcx85zb2nc" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/9c/8a/7b/9c8a7b6c5d4e3f2g1h0i9j8k7l6m5n4o.jpg" alt="Top Gun: Maverick">
+            <div class="pure-overlay">
+                <h3>Top Gun: Maverick</h3>
+                <a href="https://www.youtube.com/watch?v=giXco2jaZ_4" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/4a/6c/8e/4a6c8e0a2c4e6g8i0k2m4o6q8s0u2w4y.jpg" alt="John Wick: Chapter 4">
+            <div class="pure-overlay">
+                <h3>John Wick: Chapter 4</h3>
+                <a href="https://www.youtube.com/watch?v=qEVUtrk8_B4" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/1f/3e/5d/1f3e5d7f9h1j3l5n7p9r1t3v5x7z9b1d.jpg" alt="Avatar: The Way of Water">
+            <div class="pure-overlay">
+                <h3>Avatar: The Way of Water</h3>
+                <a href="https://www.youtube.com/watch?v=d9MyW72ELq0" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/8b/9d/0f/8b9d0f1a2b3c4d5e6f7g8h9i0j1k2l3m.jpg" alt="The Batman">
+            <div class="pure-overlay">
+                <h3>The Batman</h3>
+                <a href="https://www.youtube.com/watch?v=mqqft2x_AKc" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/5c/7e/9a/5c7e9a8b7c6d5e4f3g2h1i0j9k8l7m6n.jpg" alt="Spider-Man: No Way Home">
+            <div class="pure-overlay">
+                <h3>Spider-Man: No Way Home</h3>
+                <a href="https://www.youtube.com/watch?v=JfVOs4VSpmA" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/2d/4f/6h/2d4f6h8j0l2n4p6r8t0v2x4z6a8c0e2g.jpg" alt="Joker">
+            <div class="pure-overlay">
+                <h3>Joker</h3>
+                <a href="https://www.youtube.com/watch?v=zAGVQLHvwRC" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/9e/0a/1b/9e0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o.jpg" alt="Tenet">
+            <div class="pure-overlay">
+                <h3>Tenet</h3>
+                <a href="https://www.youtube.com/watch?v=AZGcmvrTX9M" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/6f/8h/0j/6f8h0j1k2l3m4n5o6p7q8r9s0t1u2v3w.jpg" alt="Barbie">
+            <div class="pure-overlay">
+                <h3>Barbie</h3>
+                <a href="https://www.youtube.com/watch?v=pBk4NYE3-LM" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/3a/5c/7e/3a5c7e9f0a1b2c3d4e5f6g7h8i9j0k1l.jpg" alt="1917">
+            <div class="pure-overlay">
+                <h3>1917</h3>
+                <a href="https://www.youtube.com/watch?v=YqNYrYUiMfg" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/0b/2d/4f/0b2d4f6h8j0l2n4p6r8t0v2x4z6a8c0e.jpg" alt="Knives Out">
+            <div class="pure-overlay">
+                <h3>Knives Out</h3>
+                <a href="https://www.youtube.com/watch?v=qGqiHJTsRkQ" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/7c/9e/0a/7c9e0a1b2c3d4e5f6g7h8i9j0k1l2m3n.jpg" alt="No Time to Die">
+            <div class="pure-overlay">
+                <h3>No Time to Die</h3>
+                <a href="https://www.youtube.com/watch?v=Bb1y2nq8eGw" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/4d/6f/8h/4d6f8h9i0j1k2l3m4n5o6p7q8r9s0t1u.jpg" alt="Deadpool & Wolverine">
+            <div class="pure-overlay">
+                <h3>Deadpool & Wolverine</h3>
+                <a href="https://www.youtube.com/watch?v=73_1biulkYk" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/1e/3a/5c/1e3a5c7d9e0f1a2b3c4d5e6f7g8h9i0j.jpg" alt="Gladiator II">
+            <div class="pure-overlay">
+                <h3>Gladiator II</h3>
+                <a href="https://www.youtube.com/watch?v=4f7Z1ZcO5fI" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/8f/0a/1b/8f0a1b2c3d4e5f6g7h8i9j0k1l2m3n4o.jpg" alt="The Matrix">
+            <div class="pure-overlay">
+                <h3>The Matrix</h3>
+                <a href="https://www.youtube.com/watch?v=vKQi3b0HfDg" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/5a/7c/9e/5a7c9e0f1a2b3c4d5e6f7g8h9i0j1k2l.jpg" alt="Pulp Fiction">
+            <div class="pure-overlay">
+                <h3>Pulp Fiction</h3>
+                <a href="https://www.youtube.com/watch?v=s7EdQ4FqbhY" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/2c/4e/6g/2c4e6g8h0i2k4m6o8q0s2u4w6y8a0c2e.jpg" alt="Fight Club">
+            <div class="pure-overlay">
+                <h3>Fight Club</h3>
+                <a href="https://www.youtube.com/watch?v=BDs3s5pS4t8" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/9d/0b/1c/9d0b1c2d3e4f5g6h7i8j9k0l1m2n3o4p.jpg" alt="Forrest Gump">
+            <div class="pure-overlay">
+                <h3>Forrest Gump</h3>
+                <a href="https://www.youtube.com/watch?v=bLvqoHBptjg" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/6e/8a/0c/6e8a0c2e4g6i8k0m2o4q6s8u0w2y4a6c.jpg" alt="The Shawshank Redemption">
+            <div class="pure-overlay">
+                <h3>The Shawshank Redemption</h3>
+                <a href="https://www.youtube.com/watch?v=NmzuHj18Xj4" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/3f/5h/7j/3f5h7j9l1n3p5r7t9v1x3z5a7c9e1g3i.jpg" alt="The Godfather">
+            <div class="pure-overlay">
+                <h3>The Godfather</h3>
+                <a href="https://www.youtube.com/watch?v=sY1S5Q3kXwQ" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/0a/2c/4e/0a2c4e6g8i0k2m4o6q8s0u2w4y6a8c0e.jpg" alt="Goodfellas">
+            <div class="pure-overlay">
+                <h3>Goodfellas</h3>
+                <a href="https://www.youtube.com/watch?v=2ilzidi_J8Q" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/7b/9d/0f/7b9d0f1a2b3c4d5e6f7g8h9i0j1k2l3m.jpg" alt="The Wolf of Wall Street">
+            <div class="pure-overlay">
+                <h3>The Wolf of Wall Street</h3>
+                <a href="https://www.youtube.com/watch?v=iszwuX1AK6A" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/4c/6e/8a/4c6e8a0c2e4g6i8k0m2o4q6s8u0w2y4a.jpg" alt="Whiplash">
+            <div class="pure-overlay">
+                <h3>Whiplash</h3>
+                <a href="https://www.youtube.com/watch?v=7d_jQycdQGo" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/1d/3f/5h/1d3f5h7j9l1n3p5r7t9v1x3z5a7c9e1g.jpg" alt="La La Land">
+            <div class="pure-overlay">
+                <h3>La La Land</h3>
+                <a href="https://www.youtube.com/watch?v=0pdqf4P9MB8" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/8e/0a/1c/8e0a1c2d3e4f5g6h7i8j9k0l1m2n3o4p.jpg" alt="The Grand Budapest Hotel">
+            <div class="pure-overlay">
+                <h3>The Grand Budapest Hotel</h3>
+                <a href="https://www.youtube.com/watch?v=1Fg5iWmQj64" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/5f/7h/9j/5f7h9j0k1l2m3n4o5p6q7r8s9t0u1v2w.jpg" alt="Drive">
+            <div class="pure-overlay">
+                <h3>Drive</h3>
+                <a href="https://www.youtube.com/watch?v=KBiOF3y1W0Y" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/2a/4c/6e/2a4c6e8g0i2k4m6o8q0s2u4w6y8a0c2e.jpg" alt="Oldboy">
+            <div class="pure-overlay">
+                <h3>Oldboy</h3>
+                <a href="https://www.youtube.com/watch?v=5P9vBXwYY2c" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/9b/0d/1f/9b0d1f2a3b4c5d6e7f8g9h0i1j2k3l4m.jpg" alt="Prisoners">
+            <div class="pure-overlay">
+                <h3>Prisoners</h3>
+                <a href="https://www.youtube.com/watch?v=bpXfcTF6iVk" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/6c/8e/0a/6c8e0a2c4e6g8i0k2m4o6q8s0u2w4y6a.jpg" alt="Arrival">
+            <div class="pure-overlay">
+                <h3>Arrival</h3>
+                <a href="https://www.youtube.com/watch?v=tFMo3UJ4B4g" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/3d/5f/7h/3d5f7h9j1l3n5p7r9t1v3x5z7a9c1e3g.jpg" alt="Hereditary">
+            <div class="pure-overlay">
+                <h3>Hereditary</h3>
+                <a href="https://www.youtube.com/watch?v=V6wWknnr_ig" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/0e/2a/4c/0e2a4c6e8g0i2k4m6o8q0s2u4w6y8a0c.jpg" alt="Midsommar">
+            <div class="pure-overlay">
+                <h3>Midsommar</h3>
+                <a href="https://www.youtube.com/watch?v=1VnghdsjmdA" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/7d/9f/0b/7d9f0b1a2b3c4d5e6f7g8h9i0j1k2l3m.jpg" alt="The Lighthouse">
+            <div class="pure-overlay">
+                <h3>The Lighthouse</h3>
+                <a href="https://www.youtube.com/watch?v=Hyag7lR8CPA" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/4e/6a/8c/4e6a8c0e2g4i6k8m0o2q4s6u8w0y2a4c.jpg" alt="Nope">
+            <div class="pure-overlay">
+                <h3>Nope</h3>
+                <a href="https://www.youtube.com/watch?v=In8fuzj3g9o" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/1f/3b/5d/1f3b5d7f9h1j3l5n7p9r1t3v5x7z9b1d.jpg" alt="The Revenant">
+            <div class="pure-overlay">
+                <h3>The Revenant</h3>
+                <a href="https://www.youtube.com/watch?v=LoebZZ8K5N0" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/8a/0c/1e/8a0c1e2d3f4g5h6i7j8k9l0m1n2o3p4q.jpg" alt="Sicario">
+            <div class="pure-overlay">
+                <h3>Sicario</h3>
+                <a href="https://www.youtube.com/watch?v=sD5bW9SAO5Q" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/5b/7d/9f/5b7d9f0a1b2c3d4e5f6g7h8i9j0k1l2m.jpg" alt="Dunkirk">
+            <div class="pure-overlay">
+                <h3>Dunkirk</h3>
+                <a href="https://www.youtube.com/watch?v=F-eMt3SrfFU" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/2c/4e/6a/2c4e6a8c0e2g4i6k8m0o2q4s6u8w0y2a.jpg" alt="Ex Machina">
+            <div class="pure-overlay">
+                <h3>Ex Machina</h3>
+                <a href="https://www.youtube.com/watch?v=gyK4m0O7l1o" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/9d/0f/1b/9d0f1b2c3d4e5f6g7h8i9j0k1l2m3n4o.jpg" alt="Annihilation">
+            <div class="pure-overlay">
+                <h3>Annihilation</h3>
+                <a href="https://www.youtube.com/watch?v=89OP78l9oF0" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/6a/8c/0e/6a8c0e2g4i6k8m0o2q4s6u8w0y2a4c6e.jpg" alt="The Prestige">
+            <div class="pure-overlay">
+                <h3>The Prestige</h3>
+                <a href="https://www.youtube.com/watch?v=ijxrzhN7onY" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/3b/5d/7f/3b5d7f9h1j3l5n7p9r1t3v5x7z9b1d3f.jpg" alt="Memento">
+            <div class="pure-overlay">
+                <h3>Memento</h3>
+                <a href="https://www.youtube.com/watch?v=0vS0E9bBSL0" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/0c/2e/4a/0c2e4a6c8e0g2i4k6m8o0q2s4u6w8y0a.jpg" alt="Se7en">
+            <div class="pure-overlay">
+                <h3>Se7en</h3>
+                <a href="https://www.youtube.com/watch?v=SpKbZ_3zlb0" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+        <div class="pure-card">
+            <img src="https://i.pinimg.com/736x/7d/9f/0b/7d9f0b1a2b3c4d5e6f7g8h9i0j1k2l3m.jpg" alt="Zodiac">
+            <div class="pure-overlay">
+                <h3>Zodiac</h3>
+                <a href="https://www.youtube.com/watch?v=4oQfr1t6K8c" target="_blank">Watch Trailer</a>
+            </div>
+        </div>
+
+      
+
+    </div>
+</section>
+
+
+<footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3><span class="cinema-icon">CineGold</span></h3>
+                <p>Experience cinema like never before. The ultimate destination for movie lovers.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="now.html">Now Showing</a></li>
+                    <li><a href="#">Coming Soon</a></li>
+                    <li><a href="#">Blockbusters</a></li>
+                    <li><a href="#">Classic Films</a></li>
+                    <li><a href="#">Film Festivals</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Genres</h3>
+                <ul>
+                    <li><a href="#">Action & Adventure</a></li>
+                    <li><a href="#">Drama</a></li>
+                    <li><a href="#">Sci-Fi</a></li>
+                    <li><a href="#">Horror</a></li>
+                    <li><a href="#">Romance</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2025 CineGold - All Rights Reserved | Made for Movie Enthusiasts</p>
+        </div>
+    </footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
